@@ -97,11 +97,14 @@ class MockDaemon:
 class TestIpcRoundTrip(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.daemon = MockDaemon("/tmp/opencode/spartacus-test.sock")
+        import tempfile
+        cls._tmpdir = tempfile.TemporaryDirectory(prefix="spartacus-ipc-")
+        cls.daemon = MockDaemon(os.path.join(cls._tmpdir.name, "spartacus-test.sock"))
 
     @classmethod
     def tearDownClass(cls):
         cls.daemon.close()
+        cls._tmpdir.cleanup()
 
     def setUp(self):
         self.client = DaemonClient(socket_path=self.daemon.path, timeout=2.0)

@@ -1,0 +1,350 @@
+{
+  "name": "workstation-pro",
+  "background": {
+    "kind": "gradient",
+    "top": "#060911",
+    "bottom": "#0B1120"
+  },
+  "widgets": [
+    {
+      "kind": "text",
+      "x": 20,
+      "y": 39,
+      "size": 17,
+      "fill": "#94A3B8",
+      "align": "left",
+      "text": "{date}"
+    },
+    {
+      "kind": "text",
+      "x": 460,
+      "y": 43,
+      "size": 30,
+      "fill": "#F8FAFC",
+      "align": "right",
+      "text": "{time}"
+    },
+    {
+      "kind": "rect",
+      "x": 16,
+      "y": 53,
+      "w": 448,
+      "h": 2,
+      "fill": "#1E293B"
+    },
+    {
+      "kind": "panel",
+      "x": 16,
+      "y": 65,
+      "w": 218,
+      "h": 206,
+      "r": 16,
+      "fill": "#131C2E",
+      "stroke": "#1E293B",
+      "stroke_w": 2
+    },
+    {
+      "kind": "text",
+      "x": 125,
+      "y": 90,
+      "size": 16,
+      "fill": "#38BDF8",
+      "align": "center",
+      "text": "CPU"
+    },
+    {
+      "kind": "ring",
+      "cx": 125,
+      "cy": 168,
+      "r": 58,
+      "thickness": 11,
+      "track": "#1E293B",
+      "fill": "#38BDF8",
+      "binding": "cpu_temp",
+      "min": 20,
+      "max": 95,
+      "start": 135,
+      "sweep": 270
+    },
+    {
+      "kind": "text",
+      "x": 125,
+      "y": 173,
+      "size": 32,
+      "fill": "#F8FAFC",
+      "align": "center",
+      "text": "{cpu_temp:.0}°C"
+    },
+    {
+      "kind": "text",
+      "x": 125,
+      "y": 200,
+      "size": 17,
+      "fill": "#38BDF8",
+      "align": "center",
+      "text": "{cpu_usage:.0}%"
+    },
+    {
+      "kind": "text",
+      "x": 125,
+      "y": 255,
+      "size": 16,
+      "fill": "#CBD5E1",
+      "align": "center",
+      "text": "{cpu_freq:.2} GHz"
+    },
+    {
+      "kind": "panel",
+      "x": 246,
+      "y": 65,
+      "w": 218,
+      "h": 206,
+      "r": 16,
+      "fill": "#131C2E",
+      "stroke": "#1E293B",
+      "stroke_w": 2
+    },
+    {
+      "kind": "text",
+      "x": 355,
+      "y": 90,
+      "size": 16,
+      "fill": "#A78BFA",
+      "align": "center",
+      "text": "GPU"
+    },
+    {
+      "kind": "ring",
+      "cx": 355,
+      "cy": 168,
+      "r": 58,
+      "thickness": 11,
+      "track": "#1E293B",
+      "fill": "#A78BFA",
+      "binding": "gpu_temp",
+      "min": 20,
+      "max": 95,
+      "start": 135,
+      "sweep": 270
+    },
+    {
+      "kind": "text",
+      "x": 355,
+      "y": 173,
+      "size": 32,
+      "fill": "#F8FAFC",
+      "align": "center",
+      "text": "{gpu_temp:.0}°C"
+    },
+    {
+      "kind": "text",
+      "x": 355,
+      "y": 200,
+      "size": 17,
+      "fill": "#A78BFA",
+      "align": "center",
+      "text": "{gpu_usage:.0}%"
+    },
+    {
+      "kind": "text",
+      "x": 355,
+      "y": 255,
+      "size": 16,
+      "fill": "#CBD5E1",
+      "align": "center",
+      "text": "{gpu_watts:.0} W"
+    },
+    {
+      "kind": "panel",
+      "x": 16,
+      "y": 283,
+      "w": 218,
+      "h": 89,
+      "r": 14,
+      "fill": "#131C2E",
+      "stroke": "#1E293B",
+      "stroke_w": 2
+    },
+    {
+      "kind": "text",
+      "x": 30,
+      "y": 308,
+      "size": 15,
+      "fill": "#94A3B8",
+      "align": "left",
+      "text": "RAM"
+    },
+    {
+      "kind": "text",
+      "x": 220,
+      "y": 310,
+      "size": 21,
+      "fill": "#34D399",
+      "align": "right",
+      "text": "{ram_pct:.0}%"
+    },
+    {
+      "kind": "bar",
+      "x": 30,
+      "y": 324,
+      "w": 190,
+      "h": 10,
+      "r": 5,
+      "track": "#1E293B",
+      "fill": "#34D399",
+      "binding": "ram_pct",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "kind": "text",
+      "x": 125,
+      "y": 359,
+      "size": 15,
+      "fill": "#E2E8F0",
+      "align": "center",
+      "text": "{ram_used:.1} / {ram_total:.0} GB"
+    },
+    {
+      "kind": "panel",
+      "x": 246,
+      "y": 283,
+      "w": 218,
+      "h": 89,
+      "r": 14,
+      "fill": "#131C2E",
+      "stroke": "#1E293B",
+      "stroke_w": 2
+    },
+    {
+      "kind": "text",
+      "x": 260,
+      "y": 308,
+      "size": 15,
+      "fill": "#94A3B8",
+      "align": "left",
+      "text": "SSD"
+    },
+    {
+      "kind": "text",
+      "x": 450,
+      "y": 310,
+      "size": 21,
+      "fill": "#FBBF24",
+      "align": "right",
+      "text": "{disk_pct:.0}%"
+    },
+    {
+      "kind": "bar",
+      "x": 260,
+      "y": 324,
+      "w": 190,
+      "h": 10,
+      "r": 5,
+      "track": "#1E293B",
+      "fill": "#FBBF24",
+      "binding": "disk_pct",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "kind": "text",
+      "x": 355,
+      "y": 359,
+      "size": 15,
+      "fill": "#E2E8F0",
+      "align": "center",
+      "text": "{disk_used:.0} / {disk_total:.0} GB"
+    },
+    {
+      "kind": "panel",
+      "x": 16,
+      "y": 384,
+      "w": 448,
+      "h": 80,
+      "r": 14,
+      "fill": "#131C2E",
+      "stroke": "#1E293B",
+      "stroke_w": 2
+    },
+    {
+      "kind": "text",
+      "x": 92,
+      "y": 411,
+      "size": 13,
+      "fill": "#94A3B8",
+      "align": "center",
+      "text": "PUMP"
+    },
+    {
+      "kind": "text",
+      "x": 92,
+      "y": 445,
+      "size": 20,
+      "fill": "#F472B6",
+      "align": "center",
+      "text": "{pump_rpm:.0} RPM"
+    },
+    {
+      "kind": "rect",
+      "x": 168,
+      "y": 398,
+      "w": 2,
+      "h": 52,
+      "fill": "#1E293B"
+    },
+    {
+      "kind": "text",
+      "x": 240,
+      "y": 411,
+      "size": 13,
+      "fill": "#94A3B8",
+      "align": "center",
+      "text": "AIO FAN"
+    },
+    {
+      "kind": "text",
+      "x": 240,
+      "y": 445,
+      "size": 20,
+      "fill": "#38BDF8",
+      "align": "center",
+      "text": "{fan_rpm:.0} RPM"
+    },
+    {
+      "kind": "rect",
+      "x": 312,
+      "y": 398,
+      "w": 2,
+      "h": 52,
+      "fill": "#1E293B"
+    },
+    {
+      "kind": "text",
+      "x": 388,
+      "y": 409,
+      "size": 13,
+      "fill": "#94A3B8",
+      "align": "center",
+      "text": "NET kB/s"
+    },
+    {
+      "kind": "text",
+      "x": 388,
+      "y": 433,
+      "size": 14,
+      "fill": "#34D399",
+      "align": "center",
+      "text": "DN {net_down:.0}"
+    },
+    {
+      "kind": "text",
+      "x": 388,
+      "y": 453,
+      "size": 14,
+      "fill": "#38BDF8",
+      "align": "center",
+      "text": "UP {net_up:.0}"
+    }
+  ]
+}

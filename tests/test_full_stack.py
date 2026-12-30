@@ -7,6 +7,7 @@ Runs headless; requires no hardware.
 
 import io
 import sys
+import tempfile
 import time
 import unittest
 from pathlib import Path
@@ -34,11 +35,13 @@ class TestFullStack(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
-        cls.daemon = MockDaemon("/tmp/opencode/spartacus-fullstack.sock")
+        cls._tmpdir = tempfile.TemporaryDirectory(prefix="spartacus-fullstack-")
+        cls.daemon = MockDaemon(str(Path(cls._tmpdir.name) / "spartacus-fullstack.sock"))
 
     @classmethod
     def tearDownClass(cls):
         cls.daemon.close()
+        cls._tmpdir.cleanup()
 
     def setUp(self):
         self.client = IPCClient(socket_path=self.daemon.path)
