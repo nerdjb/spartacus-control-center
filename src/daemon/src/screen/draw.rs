@@ -82,39 +82,33 @@ impl Canvas {
         color: Color,
     ) {
         let r = r.min(w / 2).min(h / 2) as i32;
-        let t = thickness;
-        self.rect(x, y + r, w, t as u32, color);
-        self.rect(x, y + h as i32 - r, w, t as u32, color);
-        self.rect(x, y + r, t as u32, h - 2 * r as u32, color);
-        self.rect(x + w as i32 - t as i32, y + r, t as u32, h - 2 * r as u32, color);
-        self.arc(x + r, y + r, r as f32 - t / 2.0, t, 180.0, 90.0, color);
-        self.arc(
-            x + w as i32 - r,
-            y + r,
-            r as f32 - t / 2.0,
-            t,
-            270.0,
-            90.0,
-            color,
-        );
-        self.arc(
-            x + r,
-            y + h as i32 - r,
-            r as f32 - t / 2.0,
-            t,
-            90.0,
-            90.0,
-            color,
-        );
-        self.arc(
-            x + w as i32 - r,
-            y + h as i32 - r,
-            r as f32 - t / 2.0,
-            t,
-            0.0,
-            90.0,
-            color,
-        );
+        let t = thickness.max(1.0);
+        let t_u32 = (t.round() as u32).max(1);
+        let inner_w = (w as i32 - 2 * r).max(0) as u32;
+        let inner_h = (h as i32 - 2 * r).max(0) as u32;
+
+        // Top and bottom straight edges
+        self.rect(x + r, y, inner_w, t_u32, color);
+        self.rect(x + r, y + h as i32 - t_u32 as i32, inner_w, t_u32, color);
+        // Left and right straight edges
+        self.rect(x, y + r, t_u32, inner_h, color);
+        self.rect(x + w as i32 - t_u32 as i32, y + r, t_u32, inner_h, color);
+
+        if r > 0 {
+            let arc_r = (r as f32 - t / 2.0).max(0.5);
+            self.arc(x + r, y + r, arc_r, t, 180.0, 90.0, color);
+            self.arc(x + w as i32 - r - 1, y + r, arc_r, t, 270.0, 90.0, color);
+            self.arc(x + r, y + h as i32 - r - 1, arc_r, t, 90.0, 90.0, color);
+            self.arc(
+                x + w as i32 - r - 1,
+                y + h as i32 - r - 1,
+                arc_r,
+                t,
+                0.0,
+                90.0,
+                color,
+            );
+        }
     }
 
     pub fn fill_circle(&mut self, cx: i32, cy: i32, radius: f32, color: Color) {
@@ -329,5 +323,34 @@ impl Canvas {
                             [rgba[si], rgba[si + 1], rgba[si + 2]], rgba[si + 3]);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn pixel(c: &Canvas, x: usize, y: usize) -> Color {
+        let i = (y * c.w + x) * 3;
+        [c.px[i], c.px[i + 1], c.px[i + 2]]
+    }
+
+    #[test]
+    fn round_rect_outline_draws_outer_edges_not_interior_lines() {
+        let bg = [0x10, 0x10, 0x10];
+        let stroke = [0xff, 0x00, 0x80];
+        let mut c = Canvas::new(120, 120);
+        c.rect(0, 0, 120, 120, bg);
+        c.round_rect_outline(10, 10, 100, 80, 14, 2.0, stroke);
+
+        // Top and bottom outer borders at horizontal center must be stroked
+        assert_eq!(pixel(&c, 60, 10), stroke);
+        assert_eq!(pixel(&c, 60, 89), stroke);
+        // Left and right outer borders at vertical center must be stroked
+        assert_eq!(pixel(&c, 10, 50), stroke);
+        assert_eq!(pixel(&c, 109, 50), stroke);
+        // Interior at y + r and y + h - r must remain background (no stray lines)
+        assert_eq!(pixel(&c, 60, 24), bg);
+        assert_eq!(pixel(&c, 60, 76), bg);
     }
 }

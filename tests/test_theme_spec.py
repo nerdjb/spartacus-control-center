@@ -63,13 +63,14 @@ class TestSpecModel(unittest.TestCase):
         self.assertFalse(hasattr(clone, "bogus_field"))
 
     def test_spec_save_load_roundtrip(self, tmp_path=None):
+        import tempfile
         spec = ThemeSpec(name="t", widgets=[Widget(kind="bar", x=1, y=2)])
-        path = Path("/tmp/opencode/spec_roundtrip.json")
-        spec.save(path)
-        loaded = ThemeSpec.load(path)
-        self.assertEqual(loaded.name, "t")
-        self.assertEqual(loaded.widgets[0].x, 1.0)
-        path.unlink()
+        with tempfile.TemporaryDirectory(prefix="spartacus-spec-") as tmpdir:
+            path = Path(tmpdir) / "spec_roundtrip.json"
+            spec.save(path)
+            loaded = ThemeSpec.load(path)
+            self.assertEqual(loaded.name, "t")
+            self.assertEqual(loaded.widgets[0].x, 1.0)
 
     def test_duplicate_inserts_after(self):
         spec = ThemeSpec(widgets=[Widget(kind="rect", x=0), Widget(kind="rect", x=10)])
